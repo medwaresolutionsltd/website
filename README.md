@@ -19,11 +19,13 @@ Live at **https://www.medwaresolutions.com**, the site's only domain: every cano
 │                                 pneumatic-tube-systems
 ├── projects.html                 Completed projects by discipline (#infrastructure, #biomedical, #ict)
 ├── contact.html                  Contact page; its form is sent by Web3Forms
-├── blogs.html, blogs-2…4.html    Blog listing (6 articles per page, newest first)
+├── blogs.html, blogs-2…4.html    Blog listing (newest first)
 ├── <article>.html                Blog articles, one file each (e.g. medical-vacuum-air-plants.html)
 ├── 404.html                      "Page not found" page (uses root-relative /paths)
 │
 ├── assets/
+│   ├── css/blog.css              Blog listing pages only
+│   ├── js/blog.js                Blog topic filters and search
 │   ├── css/motion.css            Shared animations: hero entrance, scroll reveals, card hovers, menus
 │   ├── js/motion.js              Mobile menu, scroll reveals, clickable cards, section sub-nav
 │   └── images/
@@ -46,13 +48,13 @@ Page URLs live in the root on purpose: moving or renaming a page breaks existing
 
 **Links use the file names.** Pages link to each other as `href="services.html"`, so the site works on any web server, including VS Code Live Server. The `.html` address is each page's one official URL and its canonical. Render also serves `/services` and `/index.html` (it can't redirect a path where a file exists); the canonical tags tell search engines which URL to index. Link to the homepage as `href="./"` (or `./#about`), and to the contact form as `contact.html`; the homepage has no `#contact` section.
 
-**Blog.** The listing (`blogs.html`, then `blogs-2.html` … `blogs-4.html`) shows every article, newest first, 6 per page. Each article must have its own body text: 15 pages that shared one generic body under different titles were removed in October 2026. A few topics still have two articles (nurse call, medical gas copper pipes, biomedical engineering in Kenya); give each a clearly different angle or merge them.
+**Blog.** The listing (`blogs.html`, then `blogs-2.html` … `blogs-4.html`) shows every article, newest first: page 1 has the newest as a featured story plus 6 cards, later pages 6 cards each. The four pages share `assets/css/blog.css` and `assets/js/blog.js`. Topic filters and search read the cards (`data-article`, `data-category`) from the pages linked in the pagination, so there is no separate article list to maintain. Each article must have its own body text: 15 pages that shared one generic body under different titles were removed in October 2026. A few topics still have two articles (nurse call, medical gas copper pipes, biomedical engineering in Kenya); give each a clearly different angle or merge them.
 
 ## How the pages are built
 
 - Each page is a self-contained HTML file with its CSS inline in a `<style>` block. The brand colours are CSS custom properties in `:root` (`--blue`, `--navy`, `--sky`, `--grey`, …), and the fonts are Montserrat and Inter from Google Fonts.
 - The header, footer and design tokens are **repeated in every page**. A change to the nav, footer or colours has to be made in every HTML file, `404.html` included.
-- **Navigation:** Home, then Products / Services / Projects, each with a hover dropdown to its sub-pages or section anchors. Then Partners, Blog, About Us, Contact and a "Request a consultation" button. At 760px wide and below, the dropdowns become an indented list.
+- **Navigation:** Home, then Products / Services / Projects, each with a hover dropdown to its sub-pages or section anchors. Then Partners, Blog, About Us, Contact and a "Request a consultation" button. At 760px wide and below, the dropdowns become an indented list. Between 761px and 1200px the menu wraps under the logo (rule at the end of `assets/css/motion.css`, repeated in `shop.html`).
 - **Contact form:** `contact.html` sends the form to Web3Forms (`https://api.web3forms.com/submit`), which emails it to the inbox registered on the Web3Forms account; change the recipient in the Web3Forms dashboard, not in the code. The `access_key` in the form is public by design. A script sends it in the background and shows the result above the form; without JavaScript, Web3Forms shows its own confirmation page. A hidden `botcheck` box catches spam bots. Subjects arrive as "Website Contact: …" and the visitor's email (if given) is the reply-to address.
 - **Visocall video:** the page shows a thumbnail (`images/visocall/video-poster.webp`), and the YouTube player only loads when the visitor clicks play.
 
@@ -90,7 +92,8 @@ Every page's `<head>` has, after the description:
 2. In the `<head>`, update the canonical URL, `og:title`, `og:description` and `og:url` **to the new page's own values**. A copied page keeps the original's tags, and a canonical pointing at another page tells Google not to index this one.
 3. Add the page to the nav in **every** page's header if it belongs there.
 4. Add a `<url>` entry to `sitemap.xml`, using the same URL as the canonical.
-5. For a blog article, add its card at the top of the grid in `blogs.html`. Each listing page holds 6 cards, so move the last card of each page to the top of the next, and add a new `blogs-N.html` (plus its link in every page's pagination) when the last page is full.
+5. For a blog article, make it the featured story in `blogs.html` (the `<article class="post-card is-featured">`, which uses an `h2` title). Turn the previous featured story into a normal card (drop `is-featured`, use `h3`, `loading="lazy"` instead of `fetchpriority`) at the top of the grid, then move the last card of each page to the top of the next. Set `data-category` to `medical-gas`, `biomedical`, `ict` or `infrastructure`. Add a new `blogs-N.html` (plus its link in every listing page's pagination) when the last page is full, and update the `ItemList` in each listing page's JSON-LD.
+
 
 ## Deployment
 

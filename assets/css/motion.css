@@ -130,3 +130,16 @@
 @media (prefers-reduced-motion: reduce){
   .hero-top>*,.page-hero .wrap>*{animation:none!important;opacity:1!important}
 }
+
+/* Tablet header: the full menu doesn't fit beside the logo between 761px and
+   1200px, so the logo sits above a wrapping menu. The taller header scrolls
+   away instead of staying pinned. */
+@media (min-width:761px) and (max-width:1200px){
+  body header{position:relative}
+  body header .nav{height:auto;flex-direction:column;gap:6px;padding-top:8px;padding-bottom:8px}
+  body header .brand-logo{height:58px}
+  body header nav.links{flex-wrap:wrap;justify-content:center;gap:6px 18px}
+  body header nav.links a{white-space:nowrap}
+  .subnav{top:0}
+  #infrastructure,#biomedical,#ict{scroll-margin-top:80px}
+}

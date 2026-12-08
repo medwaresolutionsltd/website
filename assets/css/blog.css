@@ -1,0 +1,157 @@
+/* Medware — blog listing pages (blogs.html, blogs-2.html …). Article pages don't use this file. */
+:root{
+  --blue:#1B75BC;
+  --blue-d:#0F5A99;
+  --navy:#28316E;
+  --sky:#5FA8DC;
+  --grey:#6D6E71;
+  --ink:#2C3038;
+  --bg:#F4F6F9;
+  --line:#DCE3EC;
+  --radius:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16.5px}
+h1,h2,h3{font-family:"Montserrat",sans-serif;line-height:1.2;color:var(--navy)}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:90%;max-width:1140px;margin:0 auto}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#fff;color:var(--blue-d);font-weight:700;padding:10px 16px;border-radius:8px}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:4px}
+
+/* ---------- site header (same as the rest of the site) ---------- */
+.band{display:flex;height:5px;width:100%}
+.band span{flex:1}
+.band .b1{background:var(--blue)}
+.band .b2{background:var(--navy)}
+.band .b3{background:var(--sky)}
+.band .b4{background:var(--grey)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:96px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-logo{height:80px;width:auto;display:block}
+nav.links{display:flex;gap:26px;align-items:center}
+nav.links a{position:relative;overflow:hidden;text-decoration:none;font-size:.92rem;font-weight:700;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent;transition:border-color .18s,color .18s}
+nav.links a:hover,nav.links a.active{color:var(--blue);border-bottom-color:var(--blue)}
+nav.links .btn{font-weight:700;padding:11px 22px}
+nav.links a.btn,nav.links a.btn:hover{color:#fff}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;padding:11px 22px;border-radius:8px;transition:background .18s,transform .18s}
+.btn:hover{background:var(--blue-d)}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.menu-btn span{display:block;width:22px;height:2px;background:var(--navy);margin:5px 0;border-radius:2px}
+.nav-item{position:relative;display:flex;align-items:center}
+.nav-item>a{display:inline-flex;align-items:center}
+.dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 20px 44px -20px rgba(15,90,153,.35);padding:8px;min-width:250px;opacity:0;visibility:hidden;pointer-events:none;z-index:60}
+.nav-item:hover .dropdown,.nav-item:focus-within .dropdown{opacity:1;visibility:visible;pointer-events:auto}
+nav.links .dropdown a{display:block;padding:9px 12px;border-radius:6px;font-size:.86rem;font-weight:600;color:var(--ink);border-bottom:0}
+nav.links .dropdown a:hover{background:rgba(27,117,188,.1);color:var(--blue)}
+
+/* ---------- hero ---------- */
+.blog-hero{color:#fff;padding:64px 0;background:linear-gradient(rgba(25,33,80,.88),rgba(25,33,80,.88)),url('../images/brand/hero-team.webp') center/cover no-repeat}
+.eyebrow{display:block;font-family:"Montserrat",sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-d);margin-bottom:10px}
+.blog-hero .eyebrow{color:#9CCBF0}
+.blog-hero h1{color:#fff;font-size:clamp(1.9rem,4vw,2.75rem);font-weight:800;letter-spacing:-.02em;max-width:22ch}
+.blog-hero p{margin-top:14px;max-width:58ch;font-size:1.08rem;color:#E3ECFA}
+
+/* ---------- sections ---------- */
+.block{padding-top:56px}
+.block-title{font-size:1.5rem;font-weight:800;letter-spacing:-.01em;margin-bottom:24px}
+
+/* ---------- article cards ---------- */
+.post-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.post-card:hover{border-color:var(--blue);box-shadow:0 18px 36px -26px rgba(15,90,153,.45)}
+.post-card:focus-within{outline:3px solid var(--sky);outline-offset:2px}
+.post-media{aspect-ratio:3/2;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
+.post-media img{width:100%;height:100%;object-fit:cover}
+.post-media img.is-diagram{object-fit:contain;padding:14px}
+.post-body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
+.post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:.8rem;color:var(--grey);margin-bottom:12px}
+.tag{background:#E8F2FA;color:var(--blue-d);font-weight:600;padding:3px 10px;border-radius:999px}
+.post-title{font-size:1.12rem;font-weight:700;line-height:1.35;margin-bottom:10px}
+.post-title a{text-decoration:none}
+.post-title a::after{content:"";position:absolute;inset:0;z-index:1} /* whole card is clickable */
+.post-title a:focus-visible{outline:0}
+.post-card:hover .post-title a{color:var(--blue-d)}
+.post-excerpt{font-size:.94rem;line-height:1.6;color:var(--grey);margin-bottom:18px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.post-more{margin-top:auto;font-size:.9rem;font-weight:700;color:var(--blue-d)}
+.post-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+
+.post-card.is-featured{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.is-featured .post-media{border-bottom:0;border-right:1px solid var(--line);height:100%}
+.is-featured .post-body{justify-content:center;padding:40px}
+.is-featured .post-title{font-size:clamp(1.45rem,2.4vw,1.9rem);font-weight:800;line-height:1.25;margin-bottom:14px}
+.is-featured .post-excerpt{font-size:1.02rem;-webkit-line-clamp:4;line-clamp:4;margin-bottom:24px}
+.is-featured .post-more{margin-top:0;align-self:flex-start;background:var(--blue);color:#fff;padding:11px 22px;border-radius:8px}
+
+/* ---------- topics and search ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.topics{display:flex;flex-wrap:wrap;gap:8px}
+.topics button{font:600 .86rem "Inter",system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:border-color .18s,color .18s,background .18s}
+.topics button:hover{border-color:var(--blue);color:var(--blue-d)}
+.topics button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.search input{width:260px;font:400 .95rem "Inter",system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid #8A93A3;border-radius:8px;padding:10px 14px}
+.results-info{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;margin-bottom:24px;color:var(--grey);font-size:.94rem}
+.results-info a{color:var(--blue-d);font-weight:600}
+
+/* ---------- pagination ---------- */
+.pagination{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:40px}
+.pagination a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 14px;border-radius:8px;background:#fff;border:1px solid var(--line);font-weight:600;text-decoration:none}
+.pagination a:hover{border-color:var(--blue);color:var(--blue-d)}
+.pagination a[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* ---------- consultation CTA and about ---------- */
+.cta{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between;background:var(--navy);color:#DCE6F5;border-radius:var(--radius);padding:40px}
+.cta h2{color:#fff;font-size:1.5rem;font-weight:800;margin-bottom:8px}
+.cta p{max-width:58ch}
+.cta .btn{background:#fff;color:var(--navy)}
+.cta .btn:hover{background:#E8F2FA}
+.about{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px 56px;padding:56px 0 72px}
+.about h2{font-size:1.15rem;font-weight:800;margin-bottom:12px}
+.about p{color:var(--grey);font-size:.96rem;line-height:1.75}
+.about ul{list-style:none}
+.about li{border-bottom:1px solid var(--line)}
+.about li a{display:block;padding:10px 0;font-weight:600;font-size:.94rem;color:var(--blue-d);text-decoration:none}
+.about li a:hover{text-decoration:underline}
+
+/* ---------- site footer (same as the rest of the site) ---------- */
+footer{background:linear-gradient(rgba(10,25,47,.92),rgba(10,25,47,.92)),url('../images/brand/hero-team.webp') center/cover no-repeat;color:#AEBBDF;padding:34px 0;border-top:1px solid rgba(255,255,255,.1)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer .f-brand{display:inline-flex;background:#fff;border-radius:8px;padding:10px 16px}
+footer .f-brand img{height:52px;width:auto;display:block}
+footer p{font-size:.88rem}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 22px}
+footer nav a{text-decoration:none;font-size:.88rem;color:#D2DCF2}
+footer nav a:hover{color:#fff}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .post-card.is-featured{display:flex}
+  .is-featured .post-media{height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .is-featured .post-body{padding:28px}
+  .about{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  nav.links{display:none;position:absolute;top:96px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:18px 24px;gap:16px;align-items:flex-start}
+  nav.links.open{display:flex}
+  .nav-item{flex-direction:column;align-items:flex-start;width:100%}
+  .dropdown{display:none}
+  nav.links .dropdown a{padding:6px 0;font-size:.85rem;color:var(--grey)}
+  .menu-btn{display:block}
+  .blog-hero{padding:44px 0}
+  .block{padding-top:40px}
+  .search,.search input{width:100%}
+  .cta{padding:28px}
+}
+@media (max-width:620px){
+  .post-grid{grid-template-columns:1fr}
+  .is-featured .post-body{padding:22px 24px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
