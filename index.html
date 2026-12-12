@@ -279,49 +279,74 @@ footer nav a:hover{color:#fff}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "sameAs": ["https://www.linkedin.com/company/91004120/"],
-  "@id": "https://www.medwaresolutions.com/#business",
-  "name": "Medware Solutions Ltd",
-  "url": "https://www.medwaresolutions.com/",
-  "logo": "https://www.medwaresolutions.com/assets/images/brand/medware-logo.webp",
-  "image": "https://www.medwaresolutions.com/assets/images/brand/og-image.jpg",
-  "description": "Medware Solutions Ltd delivers healthcare infrastructure development, biomedical engineering services and healthcare ICT for hospitals across Kenya and East Africa.",
-  "email": "info@medwaresol.com",
-  "telephone": "+254714363333",
-  "contactPoint": [
+  "@graph": [
     {
-      "@type": "ContactPoint",
+      "@type": "LocalBusiness",
+      "sameAs": [
+        "https://www.linkedin.com/company/91004120/"
+      ],
+      "@id": "https://www.medwaresolutions.com/#business",
+      "name": "Medware Solutions Ltd",
+      "url": "https://www.medwaresolutions.com/",
+      "logo": "https://www.medwaresolutions.com/assets/images/brand/medware-logo.webp",
+      "image": "https://www.medwaresolutions.com/assets/images/brand/og-image.jpg",
+      "description": "Medware Solutions Ltd delivers healthcare infrastructure development, biomedical engineering services and healthcare ICT for hospitals across Kenya and East Africa.",
+      "email": "info@medwaresol.com",
       "telephone": "+254714363333",
-      "contactType": "customer service",
-      "areaServed": "KE"
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+254714363333",
+          "contactType": "customer service",
+          "areaServed": "KE"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+254735888323",
+          "contactType": "customer service",
+          "areaServed": "KE"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2nd Floor, Doctors Park, 3rd Parklands Avenue",
+        "addressLocality": "Nairobi",
+        "addressCountry": "KE"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -1.2612837,
+        "longitude": 36.8215773
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Kenya"
+        },
+        {
+          "@type": "Place",
+          "name": "East Africa"
+        }
+      ]
     },
     {
-      "@type": "ContactPoint",
-      "telephone": "+254735888323",
-      "contactType": "customer service",
-      "areaServed": "KE"
-    }
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "2nd Floor, Doctors Park, 3rd Parklands Avenue",
-    "addressLocality": "Nairobi",
-    "addressCountry": "KE"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": -1.2612837,
-    "longitude": 36.8215773
-  },
-  "areaServed": [
-    {
-      "@type": "Country",
-      "name": "Kenya"
+      "@type": "WebSite",
+      "@id": "https://www.medwaresolutions.com/#website",
+      "url": "https://www.medwaresolutions.com/",
+      "name": "Medware Solutions Ltd",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://www.medwaresolutions.com/#business"
+      },
+      "creator": {
+        "@id": "https://paego.co.ke/#organization"
+      }
     },
     {
-      "@type": "Place",
-      "name": "East Africa"
+      "@type": "Organization",
+      "@id": "https://paego.co.ke/#organization",
+      "name": "Paego",
+      "url": "https://paego.co.ke/"
     }
   ]
 }
